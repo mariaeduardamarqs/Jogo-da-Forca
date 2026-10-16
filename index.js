@@ -15,6 +15,7 @@ async function iniciarJogo(){
     let vidas = 6;
 
     console.log("=== Bem-vindo ao Jogo da Forca ===");
+    console.log(`\nVidas restantes: <3 ${vidas}`);
 
     while(jogoRodando) {
         console.log(`\nPalavra atual: ${letrasDescobertas.join(" ")}`);

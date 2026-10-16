@@ -1,70 +1,60 @@
-🎯 Jogo da Forca — Terminal Edition
-Um clássico jogo da forca desenvolvido em JavaScript, executado diretamente no terminal com Node.js. O projeto utiliza o módulo nativo `readline/promises` para capturar as entradas do usuário de forma assíncrona, sem dependências externas.
+## 📑 Sumário
+
+- [Sobre](#-sobre)
+- [Como jogar](#-como-jogar)
+- [Como executar](#-como-executar)
+- [Como funciona](#-como-funciona)
+- [Exemplo de partida](#-exemplo-de-partida)
+
 ---
-📋 Sobre o projeto
-Este é um jogo da forca simples e funcional, ideal para praticar lógica de programação, manipulação de strings e arrays, além do uso de operações assíncronas em Node.js. O jogador deve adivinhar uma palavra secreta, letra por letra, antes que suas tentativas (vidas) se esgotem.
----
-✨ Funcionalidades
-🎲 Sorteio aleatório de palavras a partir de uma lista pré-definida
-⌨️ Entrada de letras via terminal, com conversão automática para maiúsculas
-❤️ Sistema de vidas (6 tentativas)
-🔍 Exibição do progresso da palavra a cada rodada
-🏆 Mensagens de vitória e derrota ao final da partida
----
-🛠️ Tecnologias utilizadas
-Node.js
-Módulo nativo `readline/promises`
----
-📦 Pré-requisitos
-Antes de começar, certifique-se de ter o Node.js instalado em sua máquina. Você pode verificar a versão instalada com:
+
+## 📖 Sobre
+
+Um jogo da forca simples, jogado pelo terminal. O programa sorteia uma palavra relacionada a programação e o jogador tenta descobri-la chutando uma letra por vez.
+
+## 🎮 Como jogar
+
+1. O jogo sorteia uma palavra e mostra um traço (`_`) para cada letra.
+2. A cada rodada, digite **uma letra**.
+3. Se a letra existir na palavra, ela aparece nas posições corretas.
+4. Se não existir, você perde **1 vida** (começa com **6**).
+5. **Vitória:** descobrir todas as letras. **Derrota:** ficar sem vidas.
+
+**Palavras possíveis:** `BACKEND` · `NODEJS` · `JAVASCRIPT` · `EXPRESS` · `SERVIDOR` · `TERMINAL`
+
+## 🚀 Como executar
+
+**Requisito:** Node.js 17 ou superior (usa `readline/promises`).
+
 ```bash
-node -v
+node nome-do-arquivo.js
 ```
----
-🚀 Como executar
-Clone este repositório:
-```bash
-git clone https://github.com/mariaeduardamarqs/jogo-da-forca.git
+
+## ⚙️ Como funciona
+
+| Etapa | O que acontece |
+|---|---|
+| **Sorteio** | `Math.random()` escolhe um índice da lista de palavras. |
+| **Estado do jogo** | Um array de `_` representa as letras ainda não descobertas. |
+| **Leitura** | `readline/promises` captura a letra e `toUpperCase()` ignora maiúsculas e minúsculas. |
+| **Verificação** | Um `for` percorre a palavra e revela todas as posições da letra acertada. |
+| **Vidas** | Se nenhuma posição bater, o jogador perde uma vida. |
+| **Fim de jogo** | O laço `while` termina na vitória ou quando as vidas chegam a 0. |
+
+**Conceitos usados:** `async/await`, laços (`while` e `for`), arrays, funções e entrada de dados no terminal.
+
+## 🖥️ Exemplo de partida
+
+```text
+=== Bem-vindo ao Jogo da Forca ===
+
+Vidas restantes: <3 6
+
+Palavra atual: _ _ _ _ _ _
+Digite uma letra: E
+
+Palavra atual: _ _ _ _ _ _
+Digite uma letra: S
+...
+[VITORIA] Parabéns! Você descobriu a palavra: SERVIDOR
 ```
-Acesse a pasta do projeto:
-```bash
-cd jogo-da-forca
-```
-Execute o jogo:
-```bash
-node index.js
-```
-> Substitua `index.js` pelo nome do arquivo principal do seu projeto, caso seja diferente.
----
-🎮 Como jogar
-Ao iniciar, o jogo sorteia uma palavra secreta e exibe espaços correspondentes ao número de letras.
-Digite uma letra e pressione Enter.
-Se a letra estiver na palavra, ela será revelada em sua respectiva posição.
-Se a letra não estiver na palavra, você perde uma vida.
-O jogo termina quando:
-Você descobre todas as letras da palavra (vitória); ou
-Suas vidas chegam a zero (derrota).
----
-📁 Estrutura do código
-O jogo é organizado em uma única função assíncrona `iniciarJogo()`, responsável por:
-Etapa	Descrição
-Sorteio	Seleciona uma palavra aleatória do array `palavras`
-Loop principal	Controla o fluxo do jogo enquanto houver tentativas disponíveis
-Validação	Verifica se a letra digitada existe na palavra secreta
-Controle de vidas	Decrementa as vidas em caso de erro
-Condição de fim	Encerra o jogo em caso de vitória ou derrota
----
-🔮 Possíveis melhorias futuras
-[ ] Adicionar dificuldade progressiva (categorias de palavras)
-[ ] Exibir um desenho ASCII da forca conforme os erros
-[ ] Impedir a repetição de letras já digitadas
-[ ] Adicionar sistema de pontuação
-[ ] Permitir múltiplas rodadas sem reiniciar o programa
----
-🤝 Contribuindo
-Contribuições são sempre bem-vindas! Sinta-se à vontade para abrir uma issue ou enviar um pull request com sugestões e melhorias.
----
-📄 Licença
-Este projeto está sob a licença MIT. Consulte o arquivo LICENSE para mais detalhes.
----
-Desenvolvido pela Maria Eduarda Chub Marques
